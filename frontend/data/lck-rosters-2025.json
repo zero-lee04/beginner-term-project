@@ -21,7 +21,7 @@
         { "role": "MID", "label": "미드", "name": "Guti", "koreanName": "문정환", "league": "LCK CL" },
         { "role": "BOT", "label": "바텀", "name": "Smash", "koreanName": "신금재", "league": "LCK CL" },
         { "role": "SUPPORT", "label": "서포터", "name": "Cloud", "koreanName": "문현호", "league": "LCK CL" },
-        { "role": "BOT", "label": "바텀", "name": "Cypher", "koreanName": "", "league": "LCK CL" }
+        { "role": "BOT", "label": "바텀", "name": "Cypher", "koreanName": "김유준", "league": "LCK CL" }
       ],
       "staff": [
         { "league": "LCK", "role": "감독", "name": "kkOma" },
@@ -49,7 +49,7 @@
         { "role": "MID", "label": "미드", "name": "Kemish", "koreanName": "김시훈", "league": "LCK CL" },
         { "role": "BOT", "label": "바텀", "name": "About", "koreanName": "문형석", "league": "LCK CL" },
         { "role": "SUPPORT", "label": "서포터", "name": "Namgung", "koreanName": "남궁성훈", "league": "LCK CL" },
-        { "role": "BOT", "label": "바텀", "name": "Gyul", "koreanName": "", "league": "LCK CL" }
+        { "role": "BOT", "label": "바텀", "name": "Gyul", "koreanName": "박주원", "league": "LCK CL" }
       ],
       "staff": [
         { "league": "LCK", "role": "감독", "name": "KIM" },
@@ -70,11 +70,11 @@
         { "role": "MID", "label": "미드", "name": "Zeka", "koreanName": "김건우" },
         { "role": "BOT", "label": "바텀", "name": "Viper", "koreanName": "박도현" },
         { "role": "SUPPORT", "label": "서포터", "name": "Delight", "koreanName": "유환중" },
-        { "role": "TOP", "label": "탑", "name": "Rooster", "koreanName": "", "league": "LCK CL" },
-        { "role": "JUNGLE", "label": "정글", "name": "Grizzly", "koreanName": "", "league": "LCK CL" },
-        { "role": "MID", "label": "미드", "name": "Tempester", "koreanName": "", "league": "LCK CL" },
-        { "role": "BOT", "label": "바텀", "name": "Pyeonsik", "koreanName": "", "league": "LCK CL" },
-        { "role": "SUPPORT", "label": "서포터", "name": "Bluffing", "koreanName": "", "league": "LCK CL" }
+        { "role": "TOP", "label": "탑", "name": "Rooster", "koreanName": "신윤환", "league": "LCK CL" },
+        { "role": "JUNGLE", "label": "정글", "name": "Grizzly", "koreanName": "조승훈", "league": "LCK CL" },
+        { "role": "MID", "label": "미드", "name": "Tempester", "koreanName": "오영웅", "league": "LCK CL" },
+        { "role": "BOT", "label": "바텀", "name": "Pyeonsik", "koreanName": "편민기", "league": "LCK CL" },
+        { "role": "SUPPORT", "label": "서포터", "name": "Bluffing", "koreanName": "박규용", "league": "LCK CL" }
       ],
       "staff": [
         { "league": "LCK", "role": "감독", "name": "DanDy" },
@@ -96,12 +96,12 @@
         { "role": "MID", "label": "미드", "name": "Bdd", "koreanName": "곽보성" },
         { "role": "BOT", "label": "바텀", "name": "deokdam", "koreanName": "서대길" },
         { "role": "SUPPORT", "label": "서포터", "name": "Way", "koreanName": "한길" },
-        { "role": "TOP", "label": "탑", "name": "Casting", "koreanName": "", "league": "LCK CL" },
-        { "role": "JUNGLE", "label": "정글", "name": "Youngjae", "koreanName": "", "league": "LCK CL" },
-        { "role": "MID", "label": "미드", "name": "Zinie", "koreanName": "", "league": "LCK CL" },
-        { "role": "BOT", "label": "바텀", "name": "Paduck", "koreanName": "", "league": "LCK CL" },
-        { "role": "SUPPORT", "label": "서포터", "name": "Peter", "koreanName": "", "league": "LCK CL" },
-        { "role": "TOP", "label": "탑", "name": "Sero", "koreanName": "", "league": "LCK CL" }
+        { "role": "TOP", "label": "탑", "name": "Casting", "koreanName": "신민제", "league": "LCK CL" },
+        { "role": "JUNGLE", "label": "정글", "name": "Youngjae", "koreanName": "고영재", "league": "LCK CL" },
+        { "role": "MID", "label": "미드", "name": "Zinie", "koreanName": "유백진", "league": "LCK CL" },
+        { "role": "BOT", "label": "바텀", "name": "Paduck", "koreanName": "박석현", "league": "LCK CL" },
+        { "role": "SUPPORT", "label": "서포터", "name": "Peter", "koreanName": "정윤수", "league": "LCK CL" },
+        { "role": "TOP", "label": "탑", "name": "Sero", "koreanName": "안효찬", "league": "LCK CL" }
       ],
       "staff": [
         { "league": "LCK", "role": "감독", "name": "Score" },
@@ -124,11 +124,11 @@
         { "role": "MID", "label": "미드", "name": "ShowMaker", "koreanName": "허수" },
         { "role": "BOT", "label": "바텀", "name": "Aiming", "koreanName": "김하람" },
         { "role": "SUPPORT", "label": "서포터", "name": "BeryL", "koreanName": "조건희" },
-        { "role": "TOP", "label": "탑", "name": "Jaehyuk", "koreanName": "", "league": "LCK CL" },
-        { "role": "JUNGLE", "label": "정글", "name": "Sharvel", "koreanName": "", "league": "LCK CL" },
-        { "role": "MID", "label": "미드", "name": "Garden", "koreanName": "", "league": "LCK CL" },
-        { "role": "BOT", "label": "바텀", "name": "Wayne", "koreanName": "", "league": "LCK CL" },
-        { "role": "SUPPORT", "label": "서포터", "name": "Thumb", "koreanName": "", "league": "LCK CL" }
+        { "role": "TOP", "label": "탑", "name": "Jaehyuk", "koreanName": "권재혁", "league": "LCK CL" },
+        { "role": "JUNGLE", "label": "정글", "name": "Sharvel", "koreanName": "김단우", "league": "LCK CL" },
+        { "role": "MID", "label": "미드", "name": "Garden", "koreanName": "설정원", "league": "LCK CL" },
+        { "role": "BOT", "label": "바텀", "name": "Wayne", "koreanName": "황서현", "league": "LCK CL" },
+        { "role": "SUPPORT", "label": "서포터", "name": "Thumb", "koreanName": "노형준", "league": "LCK CL" }
       ],
       "staff": [
         { "league": "LCK", "role": "감독", "name": "Bengi" },
@@ -150,11 +150,11 @@
         { "role": "MID", "label": "미드", "name": "VicLa", "koreanName": "이대광" },
         { "role": "BOT", "label": "바텀", "name": "Diable", "koreanName": "남대근" },
         { "role": "SUPPORT", "label": "서포터", "name": "Kellin", "koreanName": "김형규" },
-        { "role": "TOP", "label": "탑", "name": "Soboro", "koreanName": "", "league": "LCK CL" },
-        { "role": "JUNGLE", "label": "정글", "name": "Bonnie", "koreanName": "", "league": "LCK CL" },
-        { "role": "MID", "label": "미드", "name": "Daystar", "koreanName": "", "league": "LCK CL" },
-        { "role": "BOT", "label": "바텀", "name": "Envyy", "koreanName": "", "league": "LCK CL" },
-        { "role": "SUPPORT", "label": "서포터", "name": "Career", "koreanName": "", "league": "LCK CL" }
+        { "role": "TOP", "label": "탑", "name": "Soboro", "koreanName": "임성민", "league": "LCK CL" },
+        { "role": "JUNGLE", "label": "정글", "name": "Bonnie", "koreanName": "이광수", "league": "LCK CL" },
+        { "role": "MID", "label": "미드", "name": "Daystar", "koreanName": "유지명", "league": "LCK CL" },
+        { "role": "BOT", "label": "바텀", "name": "Envyy", "koreanName": "이명준", "league": "LCK CL" },
+        { "role": "SUPPORT", "label": "서포터", "name": "Career", "koreanName": "오형석", "league": "LCK CL" }
       ],
       "staff": [
         { "league": "LCK", "role": "감독", "name": "Ryu" },
@@ -176,12 +176,12 @@
         { "role": "MID", "label": "미드", "name": "ucal", "koreanName": "손우현" },
         { "role": "BOT", "label": "바텀", "name": "Teddy", "koreanName": "박진성" },
         { "role": "SUPPORT", "label": "서포터", "name": "Andil", "koreanName": "문관빈" },
-        { "role": "TOP", "label": "탑", "name": "Frog", "koreanName": "", "league": "LCK CL" },
-        { "role": "JUNGLE", "label": "정글", "name": "Juhan", "koreanName": "", "league": "LCK CL" },
-        { "role": "MID", "label": "미드", "name": "kyeahoo", "koreanName": "", "league": "LCK CL" },
-        { "role": "BOT", "label": "바텀", "name": "LazyFeel", "koreanName": "", "league": "LCK CL" },
-        { "role": "SUPPORT", "label": "서포터", "name": "Alive", "koreanName": "", "league": "LCK CL" },
-        { "role": "SUPPORT", "label": "서포터", "name": "Pleata", "koreanName": "", "league": "LCK CL" }
+        { "role": "TOP", "label": "탑", "name": "Frog", "koreanName": "이민회", "league": "LCK CL" },
+        { "role": "JUNGLE", "label": "정글", "name": "Juhan", "koreanName": "이주한", "league": "LCK CL" },
+        { "role": "MID", "label": "미드", "name": "kyeahoo", "koreanName": "강예후", "league": "LCK CL" },
+        { "role": "BOT", "label": "바텀", "name": "LazyFeel", "koreanName": "쩐바오민", "league": "LCK CL" },
+        { "role": "SUPPORT", "label": "서포터", "name": "Alive", "koreanName": "노진욱", "league": "LCK CL" },
+        { "role": "SUPPORT", "label": "서포터", "name": "Pleata", "koreanName": "손민우", "league": "LCK CL" }
       ],
       "staff": [
         { "league": "LCK", "role": "감독", "name": "Ssong" },
@@ -204,11 +204,11 @@
         { "role": "MID", "label": "미드", "name": "Calix", "koreanName": "선현빈" },
         { "role": "BOT", "label": "바텀", "name": "Jiwoo", "koreanName": "정지우" },
         { "role": "SUPPORT", "label": "서포터", "name": "Lehends", "koreanName": "손시우" },
-        { "role": "TOP", "label": "탑", "name": "Kangin", "koreanName": "", "league": "LCK CL" },
-        { "role": "JUNGLE", "label": "정글", "name": "Sylvie", "koreanName": "", "league": "LCK CL" },
+        { "role": "TOP", "label": "탑", "name": "Kangin", "koreanName": "최강인", "league": "LCK CL" },
+        { "role": "JUNGLE", "label": "정글", "name": "Sylvie", "koreanName": "이승복", "league": "LCK CL" },
         { "role": "MID", "label": "미드", "name": "Fisher", "koreanName": "이정태", "league": "LCK CL" },
-        { "role": "BOT", "label": "바텀", "name": "Lucy", "koreanName": "", "league": "LCK CL" },
-        { "role": "SUPPORT", "label": "서포터", "name": "vital", "koreanName": "", "league": "LCK CL" }
+        { "role": "BOT", "label": "바텀", "name": "Lucy", "koreanName": "현수훈", "league": "LCK CL" },
+        { "role": "SUPPORT", "label": "서포터", "name": "vital", "koreanName": "하인성", "league": "LCK CL" }
       ],
       "staff": [
         { "league": "LCK", "role": "감독", "name": "Chelly" },
@@ -231,12 +231,12 @@
         { "role": "MID", "label": "미드", "name": "Clozer", "koreanName": "이주현" },
         { "role": "BOT", "label": "바텀", "name": "Hype", "koreanName": "변정현" },
         { "role": "SUPPORT", "label": "서포터", "name": "Pollu", "koreanName": "오동규" },
-        { "role": "TOP", "label": "탑", "name": "Lonely", "koreanName": "", "league": "LCK CL" },
-        { "role": "JUNGLE", "label": "정글", "name": "Ellim", "koreanName": "", "league": "LCK CL" },
-        { "role": "MID", "label": "미드", "name": "Starlit", "koreanName": "", "league": "LCK CL" },
-        { "role": "BOT", "label": "바텀", "name": "Levy", "koreanName": "", "league": "LCK CL" },
-        { "role": "SUPPORT", "label": "서포터", "name": "Kice", "koreanName": "", "league": "LCK CL" },
-        { "role": "BOT", "label": "바텀", "name": "Bull", "koreanName": "", "league": "LCK CL" }
+        { "role": "TOP", "label": "탑", "name": "Lonely", "koreanName": "한규준", "league": "LCK CL" },
+        { "role": "JUNGLE", "label": "정글", "name": "Ellim", "koreanName": "최엘림", "league": "LCK CL" },
+        { "role": "MID", "label": "미드", "name": "Starlit", "koreanName": "정별", "league": "LCK CL" },
+        { "role": "BOT", "label": "바텀", "name": "Levy", "koreanName": "한재성", "league": "LCK CL" },
+        { "role": "SUPPORT", "label": "서포터", "name": "Kice", "koreanName": "박근우", "league": "LCK CL" },
+        { "role": "BOT", "label": "바텀", "name": "Bull", "koreanName": "송선규", "league": "LCK CL" }
       ],
       "staff": [
         { "league": "LCK", "role": "감독", "name": "Edgar" },
@@ -258,12 +258,12 @@
         { "role": "MID", "label": "미드", "name": "BuLLDoG", "koreanName": "이태영" },
         { "role": "BOT", "label": "바텀", "name": "Berserker", "koreanName": "김민철" },
         { "role": "SUPPORT", "label": "서포터", "name": "Life", "koreanName": "김정민" },
-        { "role": "TOP", "label": "탑", "name": "Lancer", "koreanName": "", "league": "LCK CL" },
-        { "role": "JUNGLE", "label": "정글", "name": "DDoiV", "koreanName": "", "league": "LCK CL" },
-        { "role": "MID", "label": "미드", "name": "Pungyeon", "koreanName": "", "league": "LCK CL" },
-        { "role": "BOT", "label": "바텀", "name": "Slayer", "koreanName": "", "league": "LCK CL" },
-        { "role": "SUPPORT", "label": "서포터", "name": "Quantum", "koreanName": "", "league": "LCK CL" },
-        { "role": "BOT", "label": "바텀", "name": "Minous", "koreanName": "", "league": "LCK CL" }
+        { "role": "TOP", "label": "탑", "name": "Lancer", "koreanName": "한정흠", "league": "LCK CL" },
+        { "role": "JUNGLE", "label": "정글", "name": "DDoiV", "koreanName": "방문영", "league": "LCK CL" },
+        { "role": "MID", "label": "미드", "name": "Pungyeon", "koreanName": "이종혁", "league": "LCK CL" },
+        { "role": "BOT", "label": "바텀", "name": "Slayer", "koreanName": "김진영", "league": "LCK CL" },
+        { "role": "SUPPORT", "label": "서포터", "name": "Quantum", "koreanName": "손정환", "league": "LCK CL" },
+        { "role": "BOT", "label": "바텀", "name": "Minous", "koreanName": "강민우", "league": "LCK CL" }
       ],
       "staff": [
         { "league": "LCK", "role": "감독", "name": "cvMax" },
