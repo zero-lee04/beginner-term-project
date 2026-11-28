@@ -182,8 +182,154 @@ export function getPlayerCareer(player: CareerPlayer): CareerEntry[] {
     })
   }
 
+  // Kanavi started 2019 with Griffin, moved to JD Gaming that year, stayed
+  // with JDG through 2024, then joined Top Esports for 2025. The LCK season
+  // rosters do not contain his LPL teams, so keep this history here.
+  if (normalizedName === 'kanavi' || normalizedKoreanName === '서진혁') {
+    for (let index = career.length - 1; index >= 0; index -= 1) {
+      if (career[index].season >= 2019 && career[index].season <= 2025) {
+        career.splice(index, 1)
+      }
+    }
+
+    const kanaviEntry = (season: number, teamId: string, teamName: string, teamShortName: string, accent: string, league: string, logo?: string): CareerEntry => ({
+      season,
+      teamId,
+      teamName,
+      teamShortName,
+      accent,
+      league,
+      role: '정글',
+      label: 'JUNGLE',
+      teamLogo: logo ? getTeamLogoSource({ id: teamId, logo }) : undefined,
+      teamMark: teamShortName,
+    })
+
+    career.push(
+      kanaviEntry(2019, 'griffin', 'Griffin', 'GRF', '#e92d3b', 'LCK', '/teams/griffin.png'),
+      kanaviEntry(2019, 'jdg', 'JD Gaming', 'JDG', '#d71920', 'LPL', '/teams/jdg.png'),
+      ...[2020, 2021, 2022, 2023, 2024].map((season) =>
+        kanaviEntry(season, 'jdg', 'JD Gaming', 'JDG', '#d71920', 'LPL', '/teams/jdg.png'),
+      ),
+      kanaviEntry(2025, 'tes', 'Top Esports', 'TES', '#e5232e', 'LPL'),
+    )
+  }
+
+  // Thanatos's academy/challengers history and Cloud9 seasons are not fully
+  // represented in the LCK roster files. His 2024 DK CL and C9 entries overlap.
+  if (normalizedName === 'thanatos' || normalizedKoreanName === '박승규') {
+    for (let index = career.length - 1; index >= 0; index -= 1) {
+      if (career[index].season >= 2020 && career[index].season <= 2026) {
+        career.splice(index, 1)
+      }
+    }
+
+    const thanatosEntry = (season: number, teamId: string, teamName: string, teamShortName: string, accent: string, league: string, logo?: string): CareerEntry => ({
+      season,
+      teamId,
+      teamName,
+      teamShortName,
+      accent,
+      league,
+      role: '탑',
+      label: 'TOP',
+      teamLogo: logo ? getTeamLogoSource({ id: teamId, logo }) : undefined,
+      teamMark: teamShortName,
+    })
+
+    career.push(
+      thanatosEntry(2020, 'dk', 'DWG Academy', 'DWG A', '#70c9c7', 'LCK CL', '/teams/2020dwg.png'),
+      ...[2021, 2022, 2023, 2024].map((season) =>
+        thanatosEntry(
+          season,
+          'dk',
+          season <= 2022 ? 'DWG KIA Challengers' : 'DK Challengers',
+          season <= 2022 ? 'DWG KIA CL' : 'DK CL',
+          season <= 2022 ? '#70c9c7' : '#7e9cff',
+          'LCK CL',
+          season <= 2022 ? '/teams/dwgkia-2022.png' : '/teams/dk.png',
+        ),
+      ),
+      ...[2024, 2025, 2026].map((season) =>
+        thanatosEntry(season, 'cloud9', 'Cloud9', 'C9', '#59c5ee', 'LCS', '/teams/cloud9.png'),
+      ),
+    )
+  }
+
+  // Vincenzo's profile lists academy, youth, and temporary KeG affiliations
+  // that are not all present in the annual LCK rosters.
+  if (normalizedName === 'vincenzo' || normalizedKoreanName === '하승민') {
+    for (let index = career.length - 1; index >= 0; index -= 1) {
+      if (career[index].season >= 2021) career.splice(index, 1)
+    }
+
+    const vincenzoEntry = (
+      season: number,
+      teamId: string,
+      teamName: string,
+      teamShortName: string,
+      accent: string,
+      league: string,
+      logo?: string,
+    ): CareerEntry => ({
+      season,
+      teamId,
+      teamName,
+      teamShortName,
+      accent,
+      league,
+      role: '정글',
+      label: 'JUNGLE',
+      teamLogo: logo ? getTeamLogoSource({ id: teamId, logo }) : undefined,
+      teamMark: teamShortName,
+    })
+
+    career.push(
+      ...[2021, 2022].map((season) =>
+        vincenzoEntry(season, 'nongshim', 'NS Academy', 'NS A', '#e53d48', 'LCK CL', '/teams/nongshim.png'),
+      ),
+      ...[2022].map((season) =>
+        vincenzoEntry(season, 'lsb-academy', 'LSB Academy', 'LSB A', '#3d91ff', 'LCK CL', '/teams/lsb-2023.png'),
+      ),
+      vincenzoEntry(2022, 'keg-busan', 'KeG Busan', 'KeG', '#6b7280', 'KeG'),
+      ...[2022, 2023].map((season) =>
+        vincenzoEntry(season, 'lsb-youth', 'LSB Youth', 'LSB Y', '#3d91ff', 'LCK CL', '/teams/lsb-2023.png'),
+      ),
+      vincenzoEntry(2024, 'brion', 'BRO Academy', 'BRO A', '#70bd56', 'LCK CL', '/teams/brion-2023.png'),
+      ...[2024, 2025].map((season) =>
+        vincenzoEntry(season, 't1', 'T1 Esports Academy', 'T1 A', '#e84048', 'LCK CL', '/teams/t1.png'),
+      ),
+      ...[2025, 2026].map((season) =>
+        vincenzoEntry(season, 'drx', 'KIWOOM DRX', 'DRX', '#5b9dff', 'LCK', '/teams/2025drx.png'),
+      ),
+      ...[2026, 2027].map((season) =>
+        vincenzoEntry(season, 'bnk', 'BNK FEARX', 'BFX', '#ff8a28', 'LCK', '/teams/bnk.png'),
+      ),
+    )
+  }
+
   return career.sort((first, second) => {
     if (first.season !== second.season) return first.season - second.season
+
+    if (normalizedName === 'kanavi' || normalizedKoreanName === '서진혁') {
+      const teamOrder = first.season === 2019 ? ['griffin', 'jdg'] : []
+      return teamOrder.indexOf(first.teamId) - teamOrder.indexOf(second.teamId)
+    }
+
+    if (normalizedName === 'thanatos' || normalizedKoreanName === '박승규') {
+      return first.teamId === second.teamId ? 0 : first.teamId === 'dk' ? -1 : 1
+    }
+
+    if (normalizedName === 'vincenzo' || normalizedKoreanName === '하승민') {
+      const teamOrder: Record<number, string[]> = {
+        2022: ['nongshim', 'lsb-academy', 'keg-busan', 'lsb-youth'],
+        2024: ['brion', 't1'],
+        2025: ['t1', 'drx'],
+        2026: ['drx', 'bnk'],
+      }
+      const seasonOrder = teamOrder[first.season]
+      return seasonOrder ? seasonOrder.indexOf(first.teamId) - seasonOrder.indexOf(second.teamId) : 0
+    }
 
     if (normalizedName === 'taeyoon' || normalizedKoreanName === '김태윤') {
       const teamOrder: Record<number, string[]> = {

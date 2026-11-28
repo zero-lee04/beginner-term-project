@@ -5,7 +5,7 @@ export type SeasonAchievement = {
   result: '우승' | '준우승'
 }
 
-// 2027 T1·Gen.G·KT·한화생명 주전 선수의 커리어 중 주요 리그, MSI, 월드 챔피언십 우승·준우승 기록입니다.
+// 2027 LCK 로스터 선수들의 주요 리그, MSI, 월드 챔피언십 우승·준우승 기록입니다.
 const seasonAchievements: Record<string, Record<number, SeasonAchievement[]>> = {
   zeus: {
     2022: [
@@ -248,6 +248,98 @@ const seasonAchievements: Record<string, Record<number, SeasonAchievement[]>> = 
   },
   // 2027 HLE의 서포터는 로스터 데이터에 아직 확정 이름이 없습니다.
   hleSupport: {},
+  doran: {
+    2019: [{ competition: 'LCK 서머', result: '준우승' }],
+    2020: [{ competition: 'LCK 서머', result: '준우승' }],
+    2022: [
+      { competition: 'LCK 스프링', result: '준우승' },
+      { competition: 'LCK 서머', result: '우승' },
+    ],
+    2023: [
+      { competition: 'LCK 스프링', result: '우승' },
+      { competition: 'LCK 서머', result: '우승' },
+    ],
+    2024: [{ competition: 'LCK 서머', result: '우승' }],
+    2025: [
+      { competition: 'MSI', result: '준우승' },
+      { competition: '월드 챔피언십', result: '우승' },
+    ],
+  },
+  kanavi: {
+    2020: [
+      { competition: 'LPL 스프링', result: '우승' },
+      { competition: 'LPL 서머', result: '준우승' },
+    ],
+    2022: [{ competition: 'LPL 서머', result: '우승' }],
+    2023: [
+      { competition: 'LPL 스프링', result: '우승' },
+      { competition: 'MSI', result: '우승' },
+      { competition: 'LPL 서머', result: '우승' },
+    ],
+    2025: [
+      { competition: 'LPL 스플릿 1', result: '우승' },
+      { competition: 'LPL 그랜드 파이널', result: '준우승' },
+    ],
+    2026: [
+      { competition: 'MSI', result: '우승' },
+      { competition: 'LCK', result: '준우승' },
+    ],
+  },
+  showmaker: {
+    2020: [
+      { competition: 'LCK 서머', result: '우승' },
+      { competition: '월드 챔피언십', result: '우승' },
+    ],
+    2021: [
+      { competition: 'LCK 스프링', result: '우승' },
+      { competition: 'MSI', result: '준우승' },
+      { competition: 'LCK 서머', result: '우승' },
+      { competition: '월드 챔피언십', result: '준우승' },
+    ],
+  },
+  smash: {},
+  delight: {
+    2023: [
+      { competition: 'LCK 스프링', result: '우승' },
+      { competition: 'LCK 서머', result: '우승' },
+    ],
+    2024: [{ competition: 'LCK 서머', result: '우승' }],
+    2025: [{ competition: 'LCK', result: '준우승' }],
+    2026: [
+      { competition: 'MSI', result: '우승' },
+      { competition: 'LCK', result: '준우승' },
+    ],
+  },
+  thanatos: {
+    2024: [{ competition: 'LCS 챔피언십', result: '준우승' }],
+    2025: [{ competition: 'LTA North 스플릿 2', result: '준우승' }],
+  },
+  vincenzo: {
+    2025: [{ competition: 'Asia Masters', result: '우승' }],
+  },
+  vicla: {
+    2026: [{ competition: 'LCK 컵', result: '준우승' }],
+  },
+  noah: {
+    2023: [{ competition: 'LEC 시즌 파이널', result: '준우승' }],
+    2024: [{ competition: 'LEC 파이널', result: '준우승' }],
+  },
+  casting: {},
+  gideon: {},
+  setab: {},
+  teddy: {
+    2019: [
+      { competition: 'LCK 스프링', result: '우승' },
+      { competition: 'LCK 서머', result: '우승' },
+    ],
+    2020: [{ competition: 'LCK 스프링', result: '우승' }],
+    2021: [{ competition: 'LCK 서머', result: '준우승' }],
+  },
+  namgung: {},
+  akaje: {},
+  lazyfeel: {
+    2025: [{ competition: 'Asia Masters', result: '준우승' }],
+  },
 }
 
 const playerAliases: Record<string, string> = {
@@ -270,6 +362,22 @@ const playerAliases: Record<string, string> = {
   canyon: 'canyon', '김건부': 'canyon',
   zeka: 'zeka', '김건우': 'zeka',
   gumayusi: 'gumayusi', '이민형': 'gumayusi',
+  doran: 'doran', '최현준': 'doran',
+  kanavi: 'kanavi', '서진혁': 'kanavi',
+  showmaker: 'showmaker', '허수': 'showmaker',
+  smash: 'smash', '신금재': 'smash',
+  delight: 'delight', '유환중': 'delight',
+  thanatos: 'thanatos', '박승규': 'thanatos',
+  vincenzo: 'vincenzo', '하승민': 'vincenzo',
+  vicla: 'vicla', '이대광': 'vicla',
+  noah: 'noah', '오현택': 'noah',
+  casting: 'casting', '신민제': 'casting',
+  gideon: 'gideon', '김민성': 'gideon',
+  setab: 'setab', '송경진': 'setab',
+  teddy: 'teddy', '박진성': 'teddy',
+  namgung: 'namgung', '남궁성훈': 'namgung',
+  akaje: 'akaje', '최수혁': 'akaje',
+  lazyfeel: 'lazyfeel', '쩐바오민': 'lazyfeel',
 }
 
 export function getPlayerSeasonAchievements(player: CareerPlayer, season: number): SeasonAchievement[] {
