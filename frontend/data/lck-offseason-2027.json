@@ -15,6 +15,7 @@
     { "id": "dn", "name": "DN SOOPers", "shortName": "DNS", "mark": "DN", "accent": "#f04e23", "motto": "", "players": [] }
   ],
   "transfers": [
+    {"status":"이적","player":"Career","role":"SPT","originalTeam":"Dplus Kia","contractTeam":"한화생명e스포츠"},
     {"status":"이적","player":"Kiin","role":"TOP","originalTeam":"젠지","contractTeam":"한화생명e스포츠"},
     {"status":"이적","player":"Taeyoon","role":"AD","originalTeam":"BNK 피어엑스","contractTeam":"kt 롤스터"},
     {"status":"이적", "player":"Zeus", "role":"TOP", "originalTeam":"한화생명e스포츠", "contractTeam": "T1"},
@@ -31,7 +32,7 @@
     {"status":"이적","player":"Ivory","role":"MID","originalTeam":"-","contractTeam":"BNK 피어엑스 유스"},
     {"status":"이적","player":"Lancer","role":"TOP","originalTeam":"DN 수퍼스 챌린저스","contractTeam":"BNK 피어엑스 유스"},
     {"status":"재계약","player":"Grizzly","role":"JGL","originalTeam":"BNK 피어엑스 유스","contractTeam":"BNK 피어엑스 유스"},
-    {"status":"계약 종료","player":"Career","role":"SPT","originalTeam":"Dplus Kia","contractTeam":"-"},
+
     {"status":"이적","player":"Doran","role":"TOP","originalTeam":"T1","contractTeam":"Dplus Kia"},
     {"status":"이적","player":"Kellin","role":"SPT","originalTeam":"BNK 피어엑스","contractTeam":"kt 롤스터"},
     {"status":"이적","player":"Noah","role":"AD","originalTeam":"GIANTX","contractTeam":"BNK 피어엑스"},
