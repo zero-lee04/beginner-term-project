@@ -49,7 +49,7 @@ const playerProfiles: PlayerProfile[] = [
     links: [
       { category: '개인 SNS', title: 'Instagram · @faker', href: 'https://www.instagram.com/faker/' },
       { category: '개인 방송국', title: 'SOOP · Faker', href: 'https://www.sooplive.com/station/faker' },
-      { category: '대표 LoL 아이디', title: 'Hide on bush #KR1 ↗', href: 'https://lol.ps/prostreamer/pro/2055' },
+      { category: '대표 LoL 아이디', title: 'Hide on bush #KR1 ↗', href: 'https://lol.ps/summoner/unknown?pid=BDw5mamKID6QgDunATA0eNiZmHvm0ZGNse4OfGwc05eY4UYeu9cErbjix3w3_LgTDqfz3aY2xsADXw&region=kr' },
       { category: 'Youtube', title: 'T1 Faker', href: 'https://www.youtube.com/@T1_Faker' },
     ],
   },
