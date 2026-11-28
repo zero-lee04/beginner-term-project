@@ -56,32 +56,86 @@ const playerProfiles: PlayerProfile[] = [
   {
     names: ['ruler', '박재혁'],
     careerBackground: 'playersign/ruler_sign.png',
-    links: [],
+    links: [
+      { category: '개인 SNS', title: 'Instagram · @lol_ruler98', href: 'https://www.instagram.com/lol_ruler98/' },
+      { category: '개인 방송국', title: 'SOOP · Ruler', href: 'https://www.sooplive.com/station/pwh9811' },
+      { category: '대표 LoL 아이디', title: 'GEN Ruler · LOL.PS에서 검색 ↗', href: 'https://lol.ps/candidates/GEN%20Ruler?region=kr' },
+    ],
   },
   {
     names: ['chovy', '정지훈'],
     careerBackground: 'playersign/chovy_sign.png',
+    links: [
+      { category: '개인 SNS', title: 'Instagram · @chovy_jihun', href: 'https://www.instagram.com/chovy_jihun/' },
+      { category: '개인 방송국', title: 'SOOP · 쵸비', href: 'https://www.sooplive.com/station/wlgnsdl0303' },
+      { category: '대표 LoL 아이디', title: 'GEN Chovy · LOL.PS에서 검색 ↗', href: 'https://lol.ps/candidates/GEN%20Chovy?region=kr' },
+    ],
+  },
+  {
+    names: ['siwoo', '전시우'],
+    links: [
+      { category: '개인 SNS', title: 'Instagram · @j_siwoo1124', href: 'https://www.instagram.com/j_siwoo1124/' },
+      { category: '개인 방송국', title: 'SOOP · Siwoo', href: 'https://www.sooplive.com/station/siwoojun1234' },
+      { category: '대표 LoL 아이디', title: 'Siwoo#Siu · LOL.PS에서 검색 ↗', href: 'https://lol.ps/candidates/Siwoo%23Siu?region=kr' },
+    ],
+  },
+  {
+    names: ['sharvel', '김단우'],
+    links: [
+      { category: '개인 SNS', title: 'Instagram · @sharvel_danu', href: 'https://www.instagram.com/sharvel_danu/' },
+      { category: '개인 방송국', title: 'SOOP · 샤벨', href: 'https://www.sooplive.com/station/sahkkk' },
+      { category: '대표 LoL 아이디', title: 'Sharvel#KR1 · LOL.PS에서 검색 ↗', href: 'https://lol.ps/candidates/Sharvel%23KR1?region=kr' },
+    ],
+  },
+  {
+    names: ['raptor', '전어진'],
+    careerBackground: 'playersign/raptor_sign.png',
+    links: [],
+  },
+  {
+    names: ['kellin', '김형규'],
+    careerBackground: 'playersign/kellin_sign.png',
+    links: [],
+  },
+  {
+    names: ['bdd', '곽보성'],
+    careerBackground: 'playersign/bdd_sign.png',
     links: [],
   },
   {
     names: ['cloud', '문현호'],
     careerBackground: 'playersign/cloud_sign.png',
-    links: [],
+    links: [
+      { category: '개인 방송국', title: 'SOOP · Cloud', href: 'https://www.sooplive.com/station/rotk2735' },
+      { category: '대표 LoL 아이디', title: 'GEN 구름#KR3 · LOL.PS에서 검색 ↗', href: 'https://lol.ps/candidates/GEN%20%EA%B5%AC%EB%A6%84%23KR3?region=kr' },
+    ],
   },
   {
     names: ['kiin', '김기인'],
     careerBackground: 'playersign/kiin_sign.png',
-    links: [],
+    links: [
+      { category: '개인 SNS', title: 'Instagram · @lol_kiin', href: 'https://www.instagram.com/lol_kiin/' },
+      { category: '개인 방송국', title: 'SOOP · Kiin', href: 'https://www.sooplive.com/station/rldls5656' },
+      { category: '대표 LoL 아이디', title: 'GEN Kiin · LOL.PS에서 검색 ↗', href: 'https://lol.ps/candidates/GEN%20Kiin?region=kr' },
+    ],
   },
   {
     names: ['canyon', '김건부'],
     careerBackground: 'playersign/canyon_sign.png',
-    links: [],
+    links: [
+      { category: '개인 SNS', title: 'Instagram · @lol_canyon', href: 'https://www.instagram.com/lol_canyon/' },
+      { category: '개인 방송국', title: 'SOOP · Canyon', href: 'https://www.sooplive.com/station/rjsqn0618' },
+      { category: '대표 LoL 아이디', title: 'GEN Canyon · LOL.PS에서 검색 ↗', href: 'https://lol.ps/candidates/GEN%20Canyon?region=kr' },
+    ],
   },
   {
     names: ['duro', '주민규'],
     careerBackground: 'playersign/duro_sign.png',
-    links: [],
+    links: [
+      { category: '개인 SNS', title: 'Instagram · @kr_duro', href: 'https://www.instagram.com/kr_duro/' },
+      { category: '개인 방송국', title: 'SOOP · Duro', href: 'https://www.sooplive.com/station/jmg3495' },
+      { category: '대표 LoL 아이디', title: 'Duro#Gen · LOL.PS에서 검색 ↗', href: 'https://lol.ps/candidates/Duro%23Gen?region=kr' },
+    ],
   },
   {
     names: ['peyz', '김수환'],

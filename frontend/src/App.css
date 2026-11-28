@@ -1396,6 +1396,10 @@
   pointer-events: none;
 }
 
+.career-background-image-inverted {
+  filter: invert(1);
+}
+
 .career-dialog > :not(.career-background-image):not(.career-close) {
   position: relative;
   z-index: 1;

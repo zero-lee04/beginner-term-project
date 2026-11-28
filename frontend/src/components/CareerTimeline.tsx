@@ -30,7 +30,7 @@ export default function CareerTimeline({ player, onClose, onSelectAchievement }:
     <div className="career-overlay" onClick={onClose}>
       <section className="career-dialog" role="dialog" aria-modal="true" aria-labelledby="career-title" onClick={(event) => event.stopPropagation()}>
         {careerBackground && <img
-          className="career-background-image"
+          className={`career-background-image${player.name.trim().toLowerCase() === 'raptor' || player.koreanName.trim() === '전어진' ? ' career-background-image-inverted' : ''}`}
           src={`${import.meta.env.BASE_URL}${careerBackground.replace(/^\/+/, '')}`}
           alt=""
           aria-hidden="true"
