@@ -115,7 +115,6 @@ function App() {
         {!showLogin && !showProfile && <nav className="topnav" aria-label="주요 메뉴">
           <a className={activePage === 'teams' ? 'nav-active' : ''} href="#teams" onClick={() => { setActivePage('teams'); setArchiveRecord(null); setShowRoster(false); setSelectedTeam(null) }}>TEAMS</a>
           <a className={activePage === 'league' ? 'nav-active' : ''} href="#league" onClick={() => { setActivePage('league'); setArchiveRecord(null); setShowRoster(false); setSelectedTeam(null) }}>LEAGUE</a>
-          <a href="#teams" onClick={() => { setActivePage('teams'); setShowRoster(false); setSelectedTeam(null) }}>COMMUNITY</a>
           <a href="#stove-league" onClick={() => { setActivePage('teams'); setShowRoster(false); setSelectedTeam(null) }}>STOVE LEAGUE</a>
           <a className={activePage === 'archive' ? 'nav-active' : ''} href="#archive" onClick={() => { setActivePage('archive'); setArchiveRecord(null); setShowRoster(false); setSelectedTeam(null) }}>ARCHIVE</a>
         </nav>}

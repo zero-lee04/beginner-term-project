@@ -737,10 +737,6 @@
     letter-spacing: .8px;
   }
 
-  .topnav a:nth-child(3) {
-    display: none;
-  }
-
   .player-search {
     flex: 1 1 auto;
     min-width: 0;
