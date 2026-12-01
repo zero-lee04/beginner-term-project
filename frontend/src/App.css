@@ -320,6 +320,51 @@
   font-weight: 700;
 }
 
+.hero-riot-button {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-width: 245px;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-top: 15px;
+  padding: 10px 20px;
+  border: 1px solid #344653;
+  background: #10161bd9;
+  color: #dfe9ed;
+  text-align: center;
+  transition: border-color .2s ease, background .2s ease, transform .2s ease;
+}
+
+.hero-riot-button:hover {
+  transform: translateY(-2px);
+  border-color: #65c5e8;
+  background: #13212a;
+}
+
+.hero-riot-button > span:first-child {
+  color: #9aabb2;
+  font-size: 8px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.hero-riot-button strong {
+  color: #f4f2ee;
+  font-size: 12px;
+}
+
+.hero-riot-button .hero-riot-arrow {
+  color: #65c5e8;
+  font: 500 8px 'DM Mono', monospace;
+}
+
+.hero-riot-button-setup {
+  font: inherit;
+  cursor: pointer;
+}
+
 .hero-index {
   position: absolute;
   right: clamp(22px, 6.3vw, 104px);
@@ -831,6 +876,12 @@
   color: #ed3143;
 }
 
+.account-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .login-section {
   position: relative;
   display: grid;
@@ -878,6 +929,20 @@
   border: 1px solid #34292d;
   background: linear-gradient(155deg, #17161b, #101115 72%);
   box-shadow: 0 24px 90px #0007;
+}
+
+.profile-card {
+  width: min(100%, 500px);
+}
+
+.profile-card .login-kicker {
+  margin-top: 25px;
+}
+
+.profile-loading {
+  margin: 28px 0;
+  color: #a6a2aa;
+  font-size: 11px;
 }
 
 .login-back {
@@ -993,6 +1058,56 @@
   box-shadow: 0 0 0 3px #ed31431a;
 }
 
+.login-optional-label {
+  margin-left: 5px;
+  color: #77767e;
+  font-weight: 500;
+}
+
+.profile-photo-picker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.profile-photo-picker input {
+  min-width: 0;
+  margin: 0;
+  padding: 8px;
+  color: #99979d;
+  font-size: 10px;
+}
+
+.profile-photo-picker input::file-selector-button {
+  margin-right: 9px;
+  padding: 7px 9px;
+  border: 1px solid #40373a;
+  background: #19181d;
+  color: #e8e4e1;
+  cursor: pointer;
+}
+
+.profile-photo-preview,
+.profile-photo-placeholder {
+  flex: 0 0 54px;
+  width: 54px;
+  height: 54px;
+  border: 1px solid #40373a;
+  border-radius: 50%;
+}
+
+.profile-photo-preview {
+  object-fit: cover;
+}
+
+.profile-photo-placeholder {
+  display: grid;
+  place-items: center;
+  color: #ed3143;
+  font-size: 22px;
+}
+
 .login-submit {
   display: flex;
   align-items: center;
@@ -1044,6 +1159,10 @@
     min-width: auto;
     padding: 9px 10px;
     font-size: 8px;
+  }
+
+  .account-actions {
+    gap: 5px;
   }
 
   .login-section {

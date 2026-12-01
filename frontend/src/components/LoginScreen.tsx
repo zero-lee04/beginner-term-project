@@ -1,8 +1,10 @@
 /* 로그인 화면 */
 
-import { useState, type FormEvent } from 'react'
-import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from 'firebase/auth'
-import { auth } from '../firebase'
+import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react'
+import { createUserWithEmailAndPassword, deleteUser, signInWithEmailAndPassword } from 'firebase/auth'
+import { doc, serverTimestamp, setDoc } from 'firebase/firestore'
+import { auth, db } from '../firebase'
+import { compressProfilePhoto } from '../data/profilePhoto'
 
 type Props = {
   onBack: () => void
@@ -15,14 +17,68 @@ export default function LoginScreen({ onBack, onAuthSuccess }: Props) {
   const [message, setMessage] = useState('')
   const [isSignUp, setIsSignUp] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [birthDate, setBirthDate] = useState('')
+  const [riotAccount, setRiotAccount] = useState('')
+  const [profilePhoto, setProfilePhoto] = useState<File | null>(null)
+  const [photoPreview, setPhotoPreview] = useState('')
+
+  useEffect(() => {
+    if (!profilePhoto) {
+      setPhotoPreview('')
+      return
+    }
+    const preview = URL.createObjectURL(profilePhoto)
+    setPhotoPreview(preview)
+    return () => URL.revokeObjectURL(preview)
+  }, [profilePhoto])
+
+  function handlePhotoChange(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.currentTarget.files?.[0] ?? null
+    if (!file) return
+    if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) {
+      setMessage('이미지 파일을 선택해 주세요.')
+      event.currentTarget.value = ''
+      return
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setMessage('프로필 사진은 5MB 이하로 선택해 주세요.')
+      event.currentTarget.value = ''
+      return
+    }
+    setMessage('')
+    setProfilePhoto(file)
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setMessage('')
     setIsSubmitting(true)
     try {
-      if (isSignUp) await createUserWithEmailAndPassword(auth, email.trim(), password)
-      else await signInWithEmailAndPassword(auth, email.trim(), password)
+      if (isSignUp) {
+        const normalizedRiotAccount = riotAccount.trim()
+        if (!normalizedRiotAccount.includes('#') || normalizedRiotAccount.startsWith('#') || normalizedRiotAccount.endsWith('#')) {
+          setMessage('라이엇 계정은 게임 이름#태그 형식으로 입력해 주세요.')
+          return
+        }
+
+        const photoDataUrl = profilePhoto ? await compressProfilePhoto(profilePhoto) : null
+        const credential = await createUserWithEmailAndPassword(auth, email.trim(), password)
+        try {
+          await setDoc(doc(db, 'users', credential.user.uid), {
+            uid: credential.user.uid,
+            photoDataUrl,
+            birthDate,
+            riotAccount: normalizedRiotAccount,
+            email: email.trim(),
+            createdAt: serverTimestamp(),
+          })
+        } catch (profileError) {
+          await deleteUser(credential.user).catch(() => undefined)
+          throw profileError
+        }
+      } else {
+        await signInWithEmailAndPassword(auth, email.trim(), password)
+      }
       onAuthSuccess()
     } catch (error) {
       const code = (error as { code?: string }).code
@@ -35,7 +91,12 @@ export default function LoginScreen({ onBack, onAuthSuccess }: Props) {
         'auth/operation-not-allowed': 'Firebase 콘솔에서 이메일/비밀번호 로그인을 활성화해 주세요.',
         'auth/network-request-failed': '네트워크 연결을 확인해 주세요.',
       }
-      setMessage(messages[code ?? ''] ?? '인증에 실패했습니다. 잠시 후 다시 시도해 주세요.')
+      const errorMessage = error instanceof Error && error.message.includes('압축')
+        ? error.message
+        : messages[code ?? ''] ?? (isSignUp
+        ? '회원가입 또는 프로필 저장에 실패했습니다. Firebase 설정과 보안 규칙을 확인해 주세요.'
+        : '인증에 실패했습니다. 잠시 후 다시 시도해 주세요.')
+      setMessage(errorMessage)
     } finally {
       setIsSubmitting(false)
     }
@@ -53,6 +114,21 @@ export default function LoginScreen({ onBack, onAuthSuccess }: Props) {
           ? <>계정을 만들고 좋아하는 팀과 함께<br />LCK를 더 가까이 즐겨보세요.</>
           : <>로그인하고 좋아하는 팀과 함께<br />LCK를 더 가까이 즐겨보세요.</>}</p>
         <form className="login-form" onSubmit={handleSubmit}>
+          {isSignUp && <>
+            <label htmlFor="signup-photo">프로필 사진 <span className="login-optional-label">선택</span></label>
+            <div className="profile-photo-picker">
+              {photoPreview
+                ? <img className="profile-photo-preview" src={photoPreview} alt="프로필 사진 미리보기" />
+                : <span className="profile-photo-placeholder" aria-hidden="true">+</span>}
+              <input id="signup-photo" type="file" accept="image/png,image/jpeg,image/webp" onChange={handlePhotoChange} />
+            </div>
+
+            <label htmlFor="signup-birth-date">생년월일</label>
+            <input id="signup-birth-date" type="date" autoComplete="bday" max={new Date().toISOString().slice(0, 10)} value={birthDate} onChange={(event) => setBirthDate(event.target.value)} required />
+
+            <label htmlFor="signup-riot-account">라이엇 계정</label>
+            <input id="signup-riot-account" type="text" placeholder="게임 이름#태그 (예: Faker#KR1)" value={riotAccount} onChange={(event) => setRiotAccount(event.target.value)} required />
+          </>}
           <label htmlFor="login-email">이메일</label>
           <input id="login-email" type="email" autoComplete="email" placeholder="name@example.com" value={email} onChange={(event) => setEmail(event.target.value)} required />
           <label htmlFor="login-password">비밀번호</label>
