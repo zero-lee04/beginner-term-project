@@ -49,7 +49,7 @@ export default function TeamRoster({ team, season, onBack, onSelectAchievement }
           <div>
             <p className="eyebrow">{season} LCK TEAM ROSTER</p>
             <h1>{team.shortName} <span>ROSTER</span></h1>
-            <p className="roster-subtitle">다섯 명의 선수, 하나의 목표.</p>
+            <p className="roster-subtitle">We Make Legends.</p>
           </div>
         </div>
 
@@ -63,7 +63,7 @@ export default function TeamRoster({ team, season, onBack, onSelectAchievement }
                   return <section className="roster-squad" key={league}>
                     <div className="roster-squad-heading">
                       <h2>{league === 'LCK' ? 'LCK' : 'LCK CHALLENGERS'}</h2>
-                      <span>선수 카드를 눌러 커리어 타임라인 보기</span>
+                      <span>카드를 눌러 커리어 타임라인 보기</span>
                     </div>
                     <div className="roster-grid">
                       {squadPlayers.map((player, index) => {

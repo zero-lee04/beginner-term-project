@@ -5,6 +5,7 @@ export type LeagueFinalist = {
   result: '우승' | '준우승'
   logo?: string
   imagePath?: string
+  imagePaths?: string[]
 }
 
 export type LeagueEvent = {
@@ -102,46 +103,46 @@ export const leagueSeasons: LeagueSeason[] = [
   {
     year: 2022,
     events: [
-      { name: 'LCK 스프링', finalists: finalTeams(team('t1', 'T1'), team('gen-g', 'Gen.G', 'GEN')) },
-      { name: 'LCK 서머', finalists: finalTeams(team('gen-g', 'Gen.G', 'GEN'), team('t1', 'T1')) },
+      { name: 'LCK 스프링', finalists: finalTeams({ ...team('t1', 'T1'), imagePath: 'archive/2022t1-spring.webp' }, team('gen-g', 'Gen.G', 'GEN')) },
+      { name: 'LCK 서머', finalists: finalTeams({ ...team('gen-g', 'Gen.G', 'GEN'), imagePath: 'archive/2022geng-summer.webp' }, team('t1', 'T1')) },
       { name: 'MSI', finalists: finalTeams(team('rng', 'Royal Never Give Up', 'RNG'), team('t1', 'T1')) },
-      { name: '월드 챔피언십', finalists: finalTeams(team('drx', 'DRX'), team('t1', 'T1')) },
+      { name: '월드 챔피언십', finalists: finalTeams({ ...team('drx', 'DRX'), imagePath: 'archive/2022drx-worlds.webp' }, team('t1', 'T1')) },
     ],
   },
   {
     year: 2026,
     events: [
-      { name: 'LCK 컵', finalists: finalTeams(team('gen-g', 'Gen.G', 'GEN'), team('bnk', 'BNK FEARX', 'BFX')) },
-      { name: 'LCK 시즌', finalists: finalTeams(team('gen-g', 'Gen.G', 'GEN'), team('hle', 'Hanwha Life Esports', 'HLE')) },
-      { name: 'MSI', finalists: finalTeams(team('hle', 'Hanwha Life Esports', 'HLE'), team('bilibili', 'Bilibili Gaming', 'BLG')) },
-      { name: '월드 챔피언십', finalists: finalTeams(team('bilibili', 'Bilibili Gaming', 'BLG'), team('gen-g', 'Gen.G', 'GEN')) },
+      { name: 'LCK 컵', finalists: finalTeams({ ...team('gen-g', 'Gen.G', 'GEN'), imagePath: 'archive/2026geng-lckcup.webp' }, team('bnk', 'BNK FEARX', 'BFX')) },
+      { name: 'LCK 시즌', finalists: finalTeams({ ...team('gen-g', 'Gen.G', 'GEN'), imagePath: 'archive/2026geng-regular.webp' }, team('hle', 'Hanwha Life Esports', 'HLE')) },
+      { name: 'MSI', finalists: finalTeams({ ...team('hle', 'Hanwha Life Esports', 'HLE'), imagePaths: ['archive/2026hle-msi.webp', 'archive/2026hle-msi-01.jpg', 'archive/2026hle-msi-02.jpg', 'archive/2026hle-msi-03.jpg'] }, team('bilibili', 'Bilibili Gaming', 'BLG')) },
+      { name: '월드 챔피언십', finalists: finalTeams({ ...team('bilibili', 'Bilibili Gaming', 'BLG'), imagePath: 'archive/2026blg-worlds.webp' }, team('gen-g', 'Gen.G', 'GEN')) },
     ],
   },
   {
     year: 2025,
     events: [
-      { name: 'LCK 컵', finalists: finalTeams(team('hle', 'Hanwha Life Esports', 'HLE'), team('gen-g', 'Gen.G', 'GEN')) },
-      { name: 'LCK 시즌', finalists: finalTeams(team('gen-g', 'Gen.G', 'GEN'), team('hle', 'Hanwha Life Esports', 'HLE')) },
-      { name: 'MSI', finalists: finalTeams(team('gen-g', 'Gen.G', 'GEN'), team('t1', 'T1')) },
-      { name: '월드 챔피언십', finalists: finalTeams(team('t1', 'T1'), team('kt', 'KT Rolster', 'KT')) },
+      { name: 'LCK 컵', finalists: finalTeams({ ...team('hle', 'Hanwha Life Esports', 'HLE'), imagePath: 'archive/2025hle-lckcup.webp' }, team('gen-g', 'Gen.G', 'GEN')) },
+      { name: 'LCK 시즌', finalists: finalTeams({ ...team('gen-g', 'Gen.G', 'GEN'), imagePath: 'archive/2025geng-regular.webp' }, team('hle', 'Hanwha Life Esports', 'HLE')) },
+      { name: 'MSI', finalists: finalTeams({ ...team('gen-g', 'Gen.G', 'GEN'), imagePath: 'archive/2025geng-msi.webp' }, team('t1', 'T1')) },
+      { name: '월드 챔피언십', finalists: finalTeams({ ...team('t1', 'T1'), imagePath: 'archive/2025t1-worlds.webp' }, team('kt', 'KT Rolster', 'KT')) },
     ],
   },
   {
     year: 2024,
     events: [
-      { name: 'LCK 스프링', finalists: finalTeams(team('gen-g', 'Gen.G', 'GEN'), team('t1', 'T1')) },
-      { name: 'LCK 서머', finalists: finalTeams(team('hle', 'Hanwha Life Esports', 'HLE'), team('gen-g', 'Gen.G', 'GEN')) },
-      { name: 'MSI', finalists: finalTeams(team('gen-g', 'Gen.G', 'GEN'), team('bilibili', 'Bilibili Gaming', 'BLG')) },
-      { name: '월드 챔피언십', finalists: finalTeams(team('t1', 'T1'), team('bilibili', 'Bilibili Gaming', 'BLG')) },
+      { name: 'LCK 스프링', finalists: finalTeams({ ...team('gen-g', 'Gen.G', 'GEN'), imagePath: 'archive/2024geng-spring.webp' }, team('t1', 'T1')) },
+      { name: 'LCK 서머', finalists: finalTeams({ ...team('hle', 'Hanwha Life Esports', 'HLE'), imagePath: 'archive/2024hle-summer.webp' }, team('gen-g', 'Gen.G', 'GEN')) },
+      { name: 'MSI', finalists: finalTeams({ ...team('gen-g', 'Gen.G', 'GEN'), imagePath: 'archive/2024geng-msi.webp' }, team('bilibili', 'Bilibili Gaming', 'BLG')) },
+      { name: '월드 챔피언십', finalists: finalTeams({ ...team('t1', 'T1'), imagePath: 'archive/2024t1-worlds.webp' }, team('bilibili', 'Bilibili Gaming', 'BLG')) },
     ],
   },
   {
     year: 2023,
     events: [
-      { name: 'LCK 스프링', finalists: finalTeams(team('gen-g', 'Gen.G', 'GEN'), team('t1', 'T1')) },
-      { name: 'LCK 서머', finalists: finalTeams(team('gen-g', 'Gen.G', 'GEN'), team('t1', 'T1')) },
-      { name: 'MSI', finalists: finalTeams(team('jdg', 'JD Gaming', 'JDG'), team('bilibili', 'Bilibili Gaming', 'BLG')) },
-      { name: '월드 챔피언십', finalists: finalTeams(team('t1', 'T1'), team('weibo', 'Weibo Gaming', 'WBG')) },
+      { name: 'LCK 스프링', finalists: finalTeams({ ...team('gen-g', 'Gen.G', 'GEN'), imagePath: 'archive/2023geng-spring.webp' }, team('t1', 'T1')) },
+      { name: 'LCK 서머', finalists: finalTeams({ ...team('gen-g', 'Gen.G', 'GEN'), imagePath: 'archive/2023geng-summer.webp' }, team('t1', 'T1')) },
+      { name: 'MSI', finalists: finalTeams({ ...team('jdg', 'JD Gaming', 'JDG'), imagePath: 'archive/2023jdg-msi.webp' }, team('bilibili', 'Bilibili Gaming', 'BLG')) },
+      { name: '월드 챔피언십', finalists: finalTeams({ ...team('t1', 'T1'), imagePath: 'archive/2023t1-worlds.webp' }, team('weibo', 'Weibo Gaming', 'WBG')) },
     ],
   },
 ]

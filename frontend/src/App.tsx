@@ -161,13 +161,13 @@ function App() {
 
             <section className="teams-section" id="teams">
               <div className="section-heading">
-                <div><p className="eyebrow">THE BATTLE FOR GLORY</p><h2>TEAMS <span>OF LCK</span></h2></div>
+                <div><p className="eyebrow">LEAVE YOUR MARK</p><h2>Participating <span>Team Rosters</span></h2></div>
                 <div className="season-controls">
-                  <label htmlFor="season-select">SEASON ARCHIVE</label>
+                  <label htmlFor="season-select">SEASON</label>
                   <select id="season-select" className="season-select" value={selectedSeason} onChange={(event) => setSelectedSeason(Number(event.target.value))}>
                     {availableSeasons.map((season) => <option key={season} value={season}>{season} SEASON</option>)}
                   </select>
-                  <p className="section-note">응원하는 팀을 선택해 보세요.</p>
+                  <p className="section-note">팀을 클릭해 로스터를 확인할 수 있습니다.</p>
                 </div>
               </div>
 

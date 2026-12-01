@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { leagueSeasons, type LeagueResultRecord } from '../data/leagueResults'
 
 type Props = {
@@ -21,11 +22,17 @@ function recordKey(record: LeagueResultRecord) {
   return [record.year, record.eventName, record.id, record.result].join('-')
 }
 
-function ArchiveImage({ record }: { record: LeagueResultRecord }) {
-  return record.imagePath ? (
+function getArchiveImagePaths(record: LeagueResultRecord) {
+  return record.imagePaths?.length ? record.imagePaths : record.imagePath ? [record.imagePath] : []
+}
+
+function ArchiveImage({ record, imagePath }: { record: LeagueResultRecord; imagePath?: string }) {
+  const path = imagePath ?? getArchiveImagePaths(record)[0]
+
+  return path ? (
     <img
       className="archive-photo"
-      src={import.meta.env.BASE_URL + record.imagePath.replace(/^\/+/, '')}
+      src={import.meta.env.BASE_URL + path.replace(/^\/+/, '')}
       alt={record.year + ' ' + record.eventName + ' ' + record.result + ' ' + record.name + ' 사진'}
     />
   ) : (
@@ -40,6 +47,34 @@ function ArchiveImage({ record }: { record: LeagueResultRecord }) {
   )
 }
 
+function ArchivePhotoSlider({ record }: { record: LeagueResultRecord }) {
+  const imagePaths = getArchiveImagePaths(record)
+  const [activeIndex, setActiveIndex] = useState(0)
+
+  if (imagePaths.length === 0) {
+    return <div className="archive-photo-slider"><ArchiveImage record={record} /></div>
+  }
+
+  const moveSlide = (direction: -1 | 1) => {
+    setActiveIndex((current) => (current + direction + imagePaths.length) % imagePaths.length)
+  }
+
+  return (
+    <div className="archive-photo-slider" aria-label={`${record.year} ${record.eventName} ${record.name} 사진`}>
+      <ArchiveImage key={imagePaths[activeIndex]} record={record} imagePath={imagePaths[activeIndex]} />
+      {imagePaths.length > 1 && <>
+        <button className="archive-slider-arrow archive-slider-arrow-prev" type="button" aria-label="이전 사진" onClick={() => moveSlide(-1)}>
+          <span aria-hidden="true">‹</span>
+        </button>
+        <button className="archive-slider-arrow archive-slider-arrow-next" type="button" aria-label="다음 사진" onClick={() => moveSlide(1)}>
+          <span aria-hidden="true">›</span>
+        </button>
+        <span className="archive-slider-count" aria-live="polite">{String(activeIndex + 1).padStart(2, '0')} / {String(imagePaths.length).padStart(2, '0')}</span>
+      </>}
+    </div>
+  )
+}
+
 export default function ArchivePage({ record, onSelectRecord, onBack }: Props) {
   if (record) {
     return (
@@ -50,7 +85,7 @@ export default function ArchivePage({ record, onSelectRecord, onBack }: Props) {
           <h1><span>{record.result}</span> {record.name}</h1>
           <p>{record.result === '우승' ? '대회의 우승팀 기록과 기념 사진입니다.' : '대회의 준우승팀 기록과 기념 사진입니다.'}</p>
         </div>
-        <div className="archive-detail-photo"><ArchiveImage record={record} /></div>
+        <div className="archive-detail-photo"><ArchivePhotoSlider key={recordKey(record)} record={record} /></div>
       </section>
     )
   }
