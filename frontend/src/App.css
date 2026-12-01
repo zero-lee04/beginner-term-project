@@ -2122,6 +2122,15 @@
   font-weight: 600;
 }
 
+.career-detail-empty {
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid #3c343e;
+  border-radius: 999px;
+  color: #a39ca6;
+  font-size: 11px;
+}
+
 .stove-section {
   min-height: calc(100vh - 76px);
   padding: 74px clamp(24px, 7.8vw, 126px) 88px;
