@@ -2,6 +2,7 @@
 
 import { useMemo, useState, type KeyboardEvent } from 'react'
 import { getCareerPlayerOptions } from '../data/lck'
+import { playerSearchStrategy, teamSearchStrategy } from '../data/lckPatterns'
 import type { CareerPlayer, Team } from '../types'
 
 type Props = {
@@ -31,14 +32,8 @@ export default function PlayerSearch({ teams, onSelectPlayer, onSelectTeam }: Pr
   const query = search.trim().toLocaleLowerCase()
   const matches = useMemo(() => {
     if (!query) return { players: [], teams: [] }
-    const playerMatches = players.filter((player) =>
-      player.name.toLocaleLowerCase().includes(query)
-      || player.koreanName.includes(search.trim()),
-    ).slice(0, 8)
-    const teamMatches = teams.filter((team) =>
-      [team.name, team.shortName, team.id, ...(teamAliases[team.id] ?? [])]
-        .some((value) => value.toLocaleLowerCase().includes(query)),
-    ).slice(0, 6)
+    const playerMatches = players.filter((player) => playerSearchStrategy(player, search)).slice(0, 8)
+    const teamMatches = teams.filter((team) => teamSearchStrategy(team, search, teamAliases[team.id] ?? [])).slice(0, 6)
     return { players: playerMatches, teams: teamMatches }
   }, [query, search, teams])
 

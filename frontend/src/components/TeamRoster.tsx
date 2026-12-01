@@ -1,9 +1,8 @@
 /* 팀 로스터 화면 */
 
 import { useEffect, useState, type CSSProperties } from 'react'
-import { collection, getDocs, orderBy, query } from 'firebase/firestore'
-import { db } from '../firebase'
-import { getLocalRoster, getSeasonRosterData, getTeamLogoSource } from '../data/lck'
+import { lckCatalog } from '../data/lckPatterns'
+import { getSeasonRosterData, getTeamLogoSource } from '../data/lck'
 import type { CareerPlayer, RosterPlayer, StaffMember, Team } from '../types'
 import CareerTimeline from './CareerTimeline'
 
@@ -21,39 +20,15 @@ export default function TeamRoster({ team, season, onBack, onSelectAchievement }
   const [careerPlayer, setCareerPlayer] = useState<CareerPlayer | null>(null)
 
   useEffect(() => {
-    let isActive = true
-    async function loadRoster() {
-      if (getSeasonRosterData(season)) {
-        if (isActive) setPlayers(getLocalRoster(season, team.id))
-        setLoading(false)
-        return
-      }
-      try {
-        const playersQuery = query(collection(db, 'seasons', String(season), 'teams', team.id, 'players'), orderBy('sortOrder'))
-        const snapshot = await getDocs(playersQuery)
-        const loadedPlayers = snapshot.docs.map((playerDoc) => {
-          const data = playerDoc.data()
-          const sortOrder = Number(data.sortOrder ?? 0)
-          return {
-            id: playerDoc.id,
-            league: String(data.league ?? 'LCK'),
-            role: String(data.role ?? ''),
-            label: String(data.label ?? ''),
-            name: String(data.name ?? ''),
-            koreanName: String(data.koreanName ?? ''),
-            number: String(data.number ?? String(sortOrder).padStart(2, '0')),
-            sortOrder,
-          }
-        })
-        if (isActive) setPlayers(loadedPlayers)
-      } catch {
-        if (isActive) setError('로스터를 불러오지 못했습니다. Firestore 데이터와 Rules를 확인해 주세요.')
-      } finally {
-        if (isActive) setLoading(false)
-      }
-    }
-    void loadRoster()
-    return () => { isActive = false }
+    setLoading(true)
+    setError('')
+    return lckCatalog.watchRoster(season, team.id, (loadedPlayers) => {
+      setPlayers(loadedPlayers)
+      setLoading(false)
+    }, () => {
+      setError('로스터를 불러오지 못했습니다. Firestore 데이터와 Rules를 확인해 주세요.')
+      setLoading(false)
+    })
   }, [season, team.id])
 
   const rosterTeam = getSeasonRosterData(season)?.teams.find((seasonTeam) => seasonTeam.id === team.id)

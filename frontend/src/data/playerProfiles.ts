@@ -15,6 +15,11 @@ type PlayerProfile = {
   careerBackground?: string
 }
 
+export type DecoratedCareerPlayer = CareerPlayer & {
+  profileLinks: PlayerProfileLink[]
+  careerBackground?: string
+}
+
 const playerProfiles: PlayerProfile[] = [
   {
     names: ['zeus', '최우제'],
@@ -213,4 +218,13 @@ export function getPlayerCareerBackground(player: CareerPlayer): string | undefi
   return playerProfiles.find((profile) =>
     profile.names.some((name) => names.includes(name.toLocaleLowerCase())),
   )?.careerBackground
+}
+
+// Decorator: 화면에서 쓸 링크와 배경 정보를 원본 선수 데이터에 덧붙입니다.
+export function decorateCareerPlayer(player: CareerPlayer): DecoratedCareerPlayer {
+  return {
+    ...player,
+    profileLinks: getPlayerProfileLinks(player),
+    careerBackground: getPlayerCareerBackground(player),
+  }
 }

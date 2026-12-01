@@ -3,7 +3,7 @@
 import { useEffect, type CSSProperties } from 'react'
 import { getPlayerCareer } from '../data/lck'
 import { getPlayerSeasonAchievements } from '../data/playerAchievements'
-import { getPlayerCareerBackground, getPlayerProfileLinks } from '../data/playerProfiles'
+import { decorateCareerPlayer } from '../data/playerProfiles'
 import type { CareerPlayer } from '../types'
 import PlayerProfileDetails from './PlayerProfileDetails'
 
@@ -14,9 +14,9 @@ type Props = {
 }
 
 export default function CareerTimeline({ player, onClose, onSelectAchievement }: Props) {
+  const decoratedPlayer = decorateCareerPlayer(player)
   const career = getPlayerCareer(player)
-  const profileLinks = getPlayerProfileLinks(player)
-  const careerBackground = getPlayerCareerBackground(player)
+  const { profileLinks, careerBackground } = decoratedPlayer
 
   useEffect(() => {
     function closeOnEscape(event: KeyboardEvent) {

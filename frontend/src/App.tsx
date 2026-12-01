@@ -1,9 +1,10 @@
 /* LCK 프론트엔드 앱 */
 
 import { useCallback, useEffect, useState } from 'react'
-import { collection, getDocs } from 'firebase/firestore'
-import { db } from './firebase'
-import { getSeasonRosterData, teams } from './data/lck'
+import { onAuthStateChanged, signOut, type User } from 'firebase/auth'
+import { lckCatalog } from './data/lckPatterns'
+import { teams } from './data/lck'
+import { auth } from './firebase'
 import type { CareerPlayer, Team } from './types'
 import LoginScreen from './components/LoginScreen'
 import CareerTimeline from './components/CareerTimeline'
@@ -22,10 +23,21 @@ function App() {
   const [availableSeasons, setAvailableSeasons] = useState([2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018])
   const [seasonTeams, setSeasonTeams] = useState<Team[]>(teams)
   const [showLogin, setShowLogin] = useState(false)
+  const [currentUser, setCurrentUser] = useState<User | null>(null)
   const [showRoster, setShowRoster] = useState(false)
   const [careerPlayer, setCareerPlayer] = useState<CareerPlayer | null>(null)
   const [activePage, setActivePage] = useState<'teams' | 'league' | 'archive'>('teams')
   const [archiveRecord, setArchiveRecord] = useState<LeagueResultRecord | null>(null)
+
+  useEffect(() => onAuthStateChanged(auth, setCurrentUser), [])
+
+  async function handleSignOut() {
+    try {
+      await signOut(auth)
+    } catch {
+      window.alert('로그아웃에 실패했습니다. 다시 시도해 주세요.')
+    }
+  }
 
   const openArchiveRecord = useCallback((record: LeagueResultRecord) => {
     setArchiveRecord(record)
@@ -49,56 +61,16 @@ function App() {
   }
 
   useEffect(() => {
-    let isActive = true
-    async function loadSeasons() {
-      try {
-        const snapshot = await getDocs(collection(db, 'seasons'))
-        const years = snapshot.docs.map((seasonDocument) => Number(seasonDocument.id))
-          .filter((year) => Number.isInteger(year))
-          .sort((first, second) => second - first)
-        if (isActive) {
-          const availableYears = Array.from(new Set([...years, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027])).sort((first, second) => second - first)
-          setAvailableSeasons(availableYears)
-          setSelectedSeason((currentSeason) => availableYears.includes(currentSeason) ? currentSeason : availableYears[0])
-        }
-      } catch {
-        // Keep locally bundled seasons available if the archive is not configured.
-      }
-    }
-    void loadSeasons()
-    return () => { isActive = false }
+    return lckCatalog.watchSeasons((availableYears) => {
+      setAvailableSeasons(availableYears)
+      setSelectedSeason((currentSeason) => availableYears.includes(currentSeason) ? currentSeason : availableYears[0])
+    }, () => {
+      // Keep locally bundled seasons available if Firestore is unavailable.
+    })
   }, [])
 
   useEffect(() => {
-    let isActive = true
-    async function loadSeasonTeams() {
-      const localTeams = getSeasonRosterData(selectedSeason)?.teams
-      if (localTeams) {
-        if (isActive) setSeasonTeams(localTeams)
-        return
-      }
-      try {
-        const snapshot = await getDocs(collection(db, 'seasons', String(selectedSeason), 'teams'))
-        const loadedTeams = snapshot.docs.map((teamDocument) => {
-          const data = teamDocument.data()
-          const fallbackTeam = teams.find((team) => team.id === teamDocument.id)
-          return {
-            id: teamDocument.id,
-            name: String(data.name ?? fallbackTeam?.name ?? teamDocument.id),
-            shortName: String(data.shortName ?? fallbackTeam?.shortName ?? teamDocument.id.toUpperCase()),
-            mark: String(data.mark ?? fallbackTeam?.mark ?? teamDocument.id.slice(0, 1).toUpperCase()),
-            accent: String(data.accent ?? fallbackTeam?.accent ?? '#e84048'),
-            motto: String(data.motto ?? fallbackTeam?.motto ?? ''),
-            logo: String(data.logo ?? fallbackTeam?.logo ?? '') || undefined,
-          }
-        })
-        if (isActive) setSeasonTeams(loadedTeams)
-      } catch {
-        if (isActive) setSeasonTeams([])
-      }
-    }
-    void loadSeasonTeams()
-    return () => { isActive = false }
+    return lckCatalog.watchTeams(selectedSeason, setSeasonTeams, () => setSeasonTeams([]))
   }, [selectedSeason])
 
   function selectTeam(team: Team) {
@@ -136,10 +108,12 @@ function App() {
         />}
         {showLogin
           ? <button className="login-header-button" type="button" onClick={() => setShowLogin(false)}>BACK TO HOME</button>
-          : <button className="login-header-button" type="button" onClick={() => setShowLogin(true)}>LOGIN <span aria-hidden="true">↗</span></button>}
+          : currentUser
+            ? <button className="login-header-button" type="button" onClick={() => void handleSignOut()}>{currentUser.email ?? 'ACCOUNT'} · LOGOUT</button>
+            : <button className="login-header-button" type="button" onClick={() => setShowLogin(true)}>LOGIN <span aria-hidden="true">↗</span></button>}
       </header>
 
-      {showLogin ? <LoginScreen onBack={() => setShowLogin(false)} />
+      {showLogin ? <LoginScreen onBack={() => setShowLogin(false)} onAuthSuccess={() => setShowLogin(false)} />
         : showRoster && selectedTeam ? <TeamRoster team={selectedTeam} season={selectedSeason} onBack={returnToTeams} onSelectAchievement={openLeagueAchievement} />
           : activePage === 'league' ? <><LeagueArchive onSelectFinalist={openArchiveRecord} /><footer className="site-footer"><span>LOOP IN. LOCK IN. LCK.</span><span>MADE FOR LCK FANS <b>✳</b> 2026</span></footer></>
           : activePage === 'archive' ? <><ArchivePage record={archiveRecord} onSelectRecord={openArchiveRecord} onBack={() => setArchiveRecord(null)} /><footer className="site-footer"><span>LOOP IN. LOCK IN. LCK.</span><span>MADE FOR LCK FANS <b>✳</b> 2026</span></footer></>

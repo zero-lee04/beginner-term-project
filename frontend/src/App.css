@@ -944,6 +944,21 @@
   line-height: 1.9;
 }
 
+.login-account-switch button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #ed3143;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.login-account-switch button:hover {
+  color: #ff6875;
+  text-decoration: underline;
+}
+
 .login-form {
   display: grid;
   margin-top: 27px;
@@ -997,6 +1012,11 @@
 .login-submit:hover {
   border-color: #ff4c5b;
   background: #d92638;
+}
+
+.login-submit:disabled {
+  opacity: .65;
+  cursor: wait;
 }
 
 .login-submit span {
