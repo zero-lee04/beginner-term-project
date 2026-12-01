@@ -1,4 +1,4 @@
-/* app-shell.css */
+/* 상단 메뉴, 메인 화면, 팀 카드 */
 #root {
   min-height: 100vh;
 }
@@ -24,24 +24,13 @@
 .wordmark {
   display: flex;
   align-items: center;
-  gap: 9px;
-  font: 800 21px 'Barlow Condensed', sans-serif;
-  letter-spacing: 1.8px;
+  flex: 0 0 auto;
 }
 
-.wordmark-symbol {
-  display: grid;
-  place-items: center;
-  width: 25px;
-  height: 28px;
-  background: #ed3143;
-  color: #101116;
-  font: 900 19px 'Barlow Condensed', sans-serif;
-  clip-path: polygon(0 0,100% 0,78% 100%,22% 100%);
-}
-
-.wordmark-period {
-  color: #ed3143;
+.wordmark img {
+  display: block;
+  width: 64px;
+  height: auto;
 }
 
 .topnav {
@@ -224,13 +213,20 @@
 
 .hero-watermark {
   position: absolute;
-  left: 50%;
+  left: 0;
   top: 45%;
-  transform: translate(-50%,-50%);
-  color: #ffffff05;
-  font: 900 clamp(220px, 34vw, 500px)/.8 'Barlow Condensed', sans-serif;
-  letter-spacing: -.07em;
+  width: 100%;
+  transform: translateY(-50%);
+  color: #ffffff0f;
+  font: 900 clamp(100px, 34vw, 100px)/.95 'Barlow Condensed', sans-serif;
+  text-align: center;
+  white-space: nowrap;
+  letter-spacing: .02em;
   user-select: none;
+}
+
+.hero-watermark span {
+  display: block;
 }
 
 .hero-kicker {

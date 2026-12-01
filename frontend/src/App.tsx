@@ -110,7 +110,7 @@ function App() {
     <main className="page-shell">
       <header className="topbar">
         <a className="wordmark" href="#home" aria-label="LCK 홈" onClick={() => { setShowLogin(false); setShowProfile(false); setActivePage('teams') }}>
-          <span className="wordmark-symbol">L</span><span>LCK<span className="wordmark-period">.</span></span>
+          <img src="/lck.png" alt="" />
         </a>
         {!showLogin && !showProfile && <nav className="topnav" aria-label="주요 메뉴">
           <a className={activePage === 'teams' ? 'nav-active' : ''} href="#teams" onClick={() => { setActivePage('teams'); setArchiveRecord(null); setShowRoster(false); setSelectedTeam(null) }}>TEAMS</a>
@@ -144,10 +144,9 @@ function App() {
           : activePage === 'archive' ? <><ArchivePage record={archiveRecord} onSelectRecord={openArchiveRecord} onBack={() => setArchiveRecord(null)} /><footer className="site-footer"><span>LOOP IN. LOCK IN. LCK.</span><span>MADE FOR LCK FANS <b>✳</b> 2026</span></footer></>
           : <>
             <section className="hero" id="home">
-              <div className="hero-watermark" aria-hidden="true">LCK</div>
-              <div className="hero-kicker"><span /> LEAGUE OF LEGENDS CHAMPIONS KOREA</div>
+              <div className="hero-watermark" aria-hidden="true"><span>League of Legends</span><span>Champions Korea</span></div>
               <div className="hero-lockup"><img src="/lck.png" alt="LCK" /></div>
-              <p className="hero-copy">전설이 시작되는 곳,<br /><strong>우리의 리그를 선택하세요.</strong></p>
+              <p className="hero-copy">We Make Legends,<br /><strong>전설을 만들어 갑니다</strong></p>
               {getLolPsAccountUrl(riotAccount)
                 ? <a className="hero-riot-button" href={getLolPsAccountUrl(riotAccount) ?? undefined} target="_blank" rel="noreferrer">
                   <span>내 라이엇 계정</span><strong>{riotAccount.trim()}</strong><span className="hero-riot-arrow">LOL.PS ↗</span>
