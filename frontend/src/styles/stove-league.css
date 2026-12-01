@@ -1,0 +1,306 @@
+/* stove-league.css */
+.stove-section {
+  min-height: calc(100vh - 76px);
+  padding: 74px clamp(24px, 7.8vw, 126px) 88px;
+  background: radial-gradient(ellipse at 50% 0%, #21181b 0%, #0b0c10 55%);
+}
+
+.stove-content {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.stove-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+.stove-heading .eyebrow {
+  margin: 0 0 9px;
+  color: #ed5662;
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 2px;
+}
+
+.stove-heading h1 {
+  margin: 0;
+  color: #f4f0e8;
+  font: 800 clamp(42px, 7vw, 76px)/.9 'Barlow Condensed', sans-serif;
+  letter-spacing: .015em;
+}
+
+.stove-heading h1 span {
+  color: #ed3143;
+}
+
+.stove-heading > p {
+  margin: 0 0 3px;
+  color: #a39da0;
+  font-size: 12px;
+}
+
+.transfer-divisions {
+  display: flex;
+  gap: 0;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #373239;
+}
+
+.transfer-divisions button {
+  position: relative;
+  padding: 13px 22px;
+  border: 0;
+  background: transparent;
+  color: #8f8a91;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.transfer-divisions button.transfer-division-active {
+  color: #fff;
+}
+
+.transfer-divisions button.transfer-division-active::after {
+  position: absolute;
+  right: 12px;
+  bottom: -1px;
+  left: 12px;
+  height: 2px;
+  background: #ed3143;
+  content: '';
+}
+
+.transfer-filters {
+  display: flex;
+  gap: 9px;
+  margin-bottom: 22px;
+}
+
+.transfer-filters button {
+  min-width: 80px;
+  padding: 11px 16px;
+  border: 1px solid #353238;
+  background: #141318;
+  color: #aaa6aa;
+  font-size: 11px;
+  cursor: pointer;
+  transition: .18s ease;
+}
+
+.transfer-filters button:hover,
+.transfer-filters button.transfer-filter-active {
+  border-color: #ed3143;
+  background: #ed31431a;
+  color: #fff;
+}
+
+.transfer-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #343743;
+  background: #111217;
+}
+
+.transfer-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  color: #f2f3f6;
+  text-align: center;
+}
+
+.transfer-table thead {
+  background: #1d1f26;
+  color: #c4c8d2;
+}
+
+.transfer-table th {
+  height: 46px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.transfer-table td {
+  height: 72px;
+  padding: 10px 14px;
+  border-top: 1px solid #30333d;
+  font-size: 13px;
+}
+
+.transfer-table td:nth-child(4) {
+  background: #171920;
+}
+
+.transfer-team-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 34px;
+}
+
+.transfer-team-cell img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.transfer-team-cell > span {
+  text-align: left;
+}
+
+.transfer-status {
+  display: inline-block;
+  min-width: 54px;
+  padding: 6px 8px;
+  border-radius: 2px;
+  background: #f0efff;
+  color: #645bd5;
+  font-size: 11px;
+}
+
+.status-transfer {
+  background: #fff0eb;
+  color: #d7613c;
+}
+
+.status-ended {
+  background: #f1f1f3;
+  color: #72727a;
+}
+
+.transfer-player {
+  text-align: left;
+}
+
+.transfer-player strong,
+.transfer-player span {
+  display: block;
+}
+
+.transfer-player strong {
+  color: #f5f5f7;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.transfer-player span {
+  margin-top: 3px;
+  color: #a6abba;
+  font-size: 11px;
+}
+
+.transfer-table td.transfer-empty {
+  height: 130px;
+  color: #a6abba;
+  font-size: 12px;
+}
+
+.transfer-table td.transfer-error {
+  color: #c24e59;
+}
+
+@media (max-width: 1000px) {
+  .roster-grid {
+    grid-template-columns: repeat(5, minmax(125px, 1fr));
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .stove-section {
+    min-height: calc(100vh - 64px);
+    padding: 48px 18px 58px;
+  }
+
+  .stove-heading {
+    display: block;
+    margin-bottom: 25px;
+  }
+
+  .stove-heading > p {
+    margin-top: 14px;
+  }
+
+  .transfer-filters {
+    gap: 6px;
+    overflow-x: auto;
+  }
+
+  .transfer-divisions button {
+    padding: 12px 18px;
+  }
+
+  .transfer-filters button {
+    min-width: auto;
+    padding: 10px 12px;
+    white-space: nowrap;
+  }
+
+  .roster-section {
+    min-height: calc(100vh - 64px);
+    padding: 30px 18px 45px;
+  }
+
+  .roster-heading {
+    gap: 15px;
+    margin: 37px 0 25px;
+  }
+
+  .roster-logo {
+    width: 66px;
+    height: 66px;
+  }
+
+  .roster-heading h1 {
+    font-size: 39px;
+  }
+
+  .roster-grid {
+    grid-template-columns: repeat(5, minmax(112px, 1fr));
+    overflow-x: auto;
+    gap: 8px;
+  }
+
+  .staff-section {
+    margin-top: 30px;
+    padding-top: 20px;
+  }
+
+  .staff-section > .roster-squad-heading {
+    align-items: flex-start;
+    margin-bottom: 20px;
+  }
+
+  .staff-section > .roster-squad-heading h2 {
+    font-size: 19px;
+  }
+
+  .staff-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .player-card {
+    height: 220px;
+    padding: 12px;
+  }
+
+  .player-info {
+    right: 12px;
+    left: 12px;
+    bottom: 18px;
+  }
+
+  .player-info h2 {
+    font-size: 26px;
+  }
+
+  .player-card-line {
+    right: 12px;
+    left: 12px;
+    bottom: 11px;
+  }
+}

@@ -146,7 +146,7 @@ function App() {
             <section className="hero" id="home">
               <div className="hero-watermark" aria-hidden="true">LCK</div>
               <div className="hero-kicker"><span /> LEAGUE OF LEGENDS CHAMPIONS KOREA</div>
-              <div className="hero-lockup" aria-label="LCK"><div className="lck-mark" aria-hidden="true"><span /><span /><span /></div><h1>LCK</h1></div>
+              <div className="hero-lockup"><img src="/lck.png" alt="LCK" /></div>
               <p className="hero-copy">전설이 시작되는 곳,<br /><strong>우리의 리그를 선택하세요.</strong></p>
               {getLolPsAccountUrl(riotAccount)
                 ? <a className="hero-riot-button" href={getLolPsAccountUrl(riotAccount) ?? undefined} target="_blank" rel="noreferrer">
