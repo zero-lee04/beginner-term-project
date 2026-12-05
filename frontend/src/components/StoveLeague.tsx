@@ -18,15 +18,20 @@ function getTransferPlayerKey(move: Pick<TransferMove, 'player' | 'role'>) {
   return `${move.player.trim().toLowerCase()}-${move.role.trim().toUpperCase()}`
 }
 
-const bundledMoves: TransferMove[] = offseason2027.transfers.map((move, index) => ({
-  id: `move-${String(index + 1).padStart(3, '0')}`,
-  division: inferTransferDivision(move.originalTeam, move.contractTeam),
-  status: move.status,
-  player: move.player,
-  role: move.role,
-  originalTeam: move.originalTeam,
-  contractTeam: move.contractTeam,
-}))
+const bundledMoves: TransferMove[] = offseason2027.transfers.flatMap((move, index) => {
+  const divisions: string[] = 'divisions' in move && Array.isArray(move.divisions)
+    ? move.divisions.map((division) => String(division))
+    : [inferTransferDivision(move.originalTeam, move.contractTeam)]
+  return divisions.map((division, divisionIndex) => ({
+    id: `move-${String(index + 1).padStart(3, '0')}-${divisionIndex + 1}`,
+    division,
+    status: move.status,
+    player: move.player,
+    role: move.role,
+    originalTeam: move.originalTeam,
+    contractTeam: move.contractTeam,
+  }))
+})
 
 function getTeamLogo(teamName: string) {
   const name = teamName.toLowerCase()
