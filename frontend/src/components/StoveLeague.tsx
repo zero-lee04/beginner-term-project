@@ -49,6 +49,8 @@ function getTeamLogo(teamName: string) {
     { match: (value: string) => value.includes('shifters'), file: 'shifters.png' },
     { match: (value: string) => value.includes('giantx'), file: 'giantx.png' },
     { match: (value: string) => value.includes('cloud9'), file: 'cloud9.png' },
+    { match: (value: string) => value.includes('team heretics'), file: 'th.svg' },
+    { match: (value: string) => value.includes('thunder talk'), file: 'tt.webp' },
   ]
   const match = logoByName.find((item) => item.match(name))
   return match ? `${import.meta.env.BASE_URL}teams/${match.file}` : ''
@@ -87,9 +89,11 @@ export default function StoveLeague() {
           }
         })
         if (isActive && loadedMoves.length > 0) {
+          const firestoreMovesByPlayer = new Map(loadedMoves.map((move) => [getTransferPlayerKey(move), move]))
           const bundledPlayerKeys = new Set(bundledMoves.map(getTransferPlayerKey))
+          const mergedMoves = bundledMoves.map((move) => firestoreMovesByPlayer.get(getTransferPlayerKey(move)) ?? move)
           const firestoreOnlyMoves = loadedMoves.filter((move) => !bundledPlayerKeys.has(getTransferPlayerKey(move)))
-          setMoves([...bundledMoves, ...firestoreOnlyMoves])
+          setMoves([...mergedMoves, ...firestoreOnlyMoves])
         }
       } catch {
         // Keep the bundled snapshot visible when Firestore is not seeded or reachable.

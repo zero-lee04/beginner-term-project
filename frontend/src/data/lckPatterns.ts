@@ -67,25 +67,31 @@ class FirestoreSeasonRepository implements SeasonRepository {
   }
 
   watchTeams(season: number, next: DataObserver<Team[]>, error: DataErrorObserver): Unsubscribe {
-    const local = getSeasonRosterData(season)?.teams
-    if (local) {
-      next(local.map((team) => createTeam(team)))
-      return () => undefined
-    }
+    const localTeams = getSeasonRosterData(season)?.teams.map((team) => createTeam(team)) ?? []
     return onSnapshot(collection(db, 'seasons', String(season), 'teams'), (snapshot) => {
-      next(snapshot.docs.map(FirestoreSeasonAdapter.team))
-    }, error)
+      const remoteTeams = snapshot.docs.map(FirestoreSeasonAdapter.team)
+      // Prefer the complete Firestore season; keep the bundled snapshot as an offline/seed fallback.
+      next(localTeams.length > 0 && remoteTeams.length < 10 ? localTeams : remoteTeams)
+    }, (firestoreError) => {
+      if (localTeams.length > 0) next(localTeams)
+      else error(firestoreError)
+    })
   }
 
   watchRoster(season: number, teamId: string, next: DataObserver<RosterPlayer[]>, error: DataErrorObserver): Unsubscribe {
-    if (getSeasonRosterData(season)) {
-      next(getLocalRoster(season, teamId))
-      return () => undefined
-    }
+    const localPlayers = getLocalRoster(season, teamId)
+      .filter((player) => !player.league || player.league.trim().toUpperCase() === 'LCK')
     const rosterQuery = query(collection(db, 'seasons', String(season), 'teams', teamId, 'players'), orderBy('sortOrder'))
     return onSnapshot(rosterQuery, (snapshot) => {
-      next(snapshot.docs.map(FirestoreSeasonAdapter.player))
-    }, error)
+      const remotePlayers = snapshot.docs
+        .map(FirestoreSeasonAdapter.player)
+        .filter((player) => !player.league || player.league.trim().toUpperCase() === 'LCK')
+      // Challengers entries stay in Firestore but the first-team roster screen shows LCK players only.
+      next(localPlayers.length > 0 && remotePlayers.length < 5 ? localPlayers : remotePlayers)
+    }, (firestoreError) => {
+      if (localPlayers.length > 0) next(localPlayers)
+      else error(firestoreError)
+    })
   }
 }
 

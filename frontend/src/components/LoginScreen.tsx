@@ -56,7 +56,7 @@ export default function LoginScreen({ onBack, onAuthSuccess }: Props) {
     try {
       if (isSignUp) {
         const normalizedRiotAccount = riotAccount.trim()
-        if (!normalizedRiotAccount.includes('#') || normalizedRiotAccount.startsWith('#') || normalizedRiotAccount.endsWith('#')) {
+        if (!/^[^#]{1,64}#[^#]{1,16}$/.test(normalizedRiotAccount)) {
           setMessage('라이엇 계정은 게임 이름#태그 형식으로 입력해 주세요.')
           return
         }

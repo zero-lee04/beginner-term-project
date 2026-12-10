@@ -1,6 +1,38 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function ownsProfile(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function validProfile(profile, userId) {
+      return profile.keys().hasOnly([
+          'uid', 'email', 'birthDate', 'riotAccount', 'photoDataUrl', 'createdAt', 'updatedAt'
+        ])
+        && profile.keys().hasAll(['uid', 'email', 'birthDate', 'riotAccount', 'photoDataUrl'])
+        && profile.uid is string
+        && profile.uid == userId
+        && profile.email is string
+        && request.auth.token.email is string
+        && profile.email == request.auth.token.email
+        && profile.birthDate is string
+        && profile.birthDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && profile.riotAccount is string
+        && profile.riotAccount.matches('^[^#]{1,64}#[^#]{1,16}$')
+        && (!('createdAt' in profile) || profile.createdAt is timestamp)
+        && (!('updatedAt' in profile) || profile.updatedAt is timestamp)
+        && (profile.photoDataUrl == null
+          || (profile.photoDataUrl is string
+            && profile.photoDataUrl.size() <= 500000
+            && profile.photoDataUrl.matches('^data:image/(jpeg|png|webp);base64,.*$')));
+    }
+
+    // Published roster and transfer snapshots are public to read and only trusted
+    // server-side tooling may write them (Admin SDK/REST credentials bypass Rules).
     match /seasons/{seasonId} {
       allow read: if true;
       allow write: if false;
@@ -36,6 +68,7 @@ service cloud.firestore {
       }
     }
 
+    // Legacy catalog paths remain public-read only.
     match /teams/{teamId} {
       allow read: if true;
       allow write: if false;
@@ -46,12 +79,24 @@ service cloud.firestore {
       }
     }
 
+    // A user can access only their own profile document. No collection-wide list
+    // or unbounded nested subcollections are permitted.
     match /users/{userId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
-
-      match /{document=**} {
-        allow read, write: if request.auth != null && request.auth.uid == userId;
-      }
+      allow get: if ownsProfile(userId);
+      allow list: if false;
+      allow create: if ownsProfile(userId)
+        && validProfile(request.resource.data, userId)
+        && request.resource.data.createdAt == request.time
+        && !('updatedAt' in request.resource.data);
+      allow update: if ownsProfile(userId)
+        && validProfile(request.resource.data, userId)
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'uid', 'email', 'birthDate', 'riotAccount', 'photoDataUrl', 'updatedAt'
+        ])
+        && (!('createdAt' in resource.data)
+          || request.resource.data.createdAt == resource.data.createdAt);
+      allow delete: if ownsProfile(userId);
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "season": 2027,
   "source": "https://game.naver.com/esports/League_of_Legends/stoveleague/lck2026",
-  "snapshotDate": "2026-12-06",
+  "snapshotDate": "2026-12-10",
   "teams": [
     { "id": "t1", "name": "T1", "shortName": "T1", "mark": "T1", "accent": "#e84048", "motto": "Limitless: Never Ending Story",
       "players": [
@@ -38,7 +38,9 @@
         { "role": "SUPPORT", "label": "서포터", "name": "Free agent", "koreanName": "", "league": "LCK CL" }
       ],
       "staff": [
-        { "league": "LCK", "role": "감독", "name": "Ryu" }
+        { "league": "LCK", "role": "감독", "name": "Ryu" },
+        { "league": "LCK", "role": "코치", "name": "Nova" },
+        { "league": "LCK", "role": "코치", "name": "Duke" }
       ]
     },
     { "id": "hle", "name": "Hanwha Life Esports", "shortName": "HLE", "mark": "H", "accent": "#ff702d", "motto": "BeyondTheChallenge",
@@ -56,7 +58,6 @@
       ],
       "staff": [
         { "league": "LCK", "role": "감독", "name": "Mowgli" },
-        { "league": "LCK", "role": "코치", "name": "Sin" },
         { "league": "LCK", "role": "코치", "name": "SONSTAR" },
         { "league": "LCK", "role": "코치", "name": "LIFE" },
         { "league": "LCK CL", "role": "코치", "name": "Sensation" }
@@ -149,8 +150,6 @@
         { "role": "MID", "label": "미드", "name": "Ucal", "koreanName": "손우현" },
         { "role": "BOT", "label": "바텀", "name": "deokdam", "koreanName": "서대길" },
         { "role": "SUPPORT", "label": "서포터", "name": "Bluffing", "koreanName": "박규용" },
-        { "role": "TOP", "label": "탑", "name": "Junu", "koreanName": "최준우", "league": "LCK CL" },
-        { "role": "JUNGLE", "label": "정글", "name": "Soft", "koreanName": "허찬", "league": "LCK CL" },
         { "role": "JUNGLE", "label": "정글", "name": "Carim", "koreanName": "오재승", "league": "LCK CL" },
         { "role": "MID", "label": "미드", "name": "Free agent", "koreanName": "", "league": "LCK CL" },
         { "role": "BOT", "label": "바텀", "name": "Jinbeom", "koreanName": "천진범", "league": "LCK CL" },
@@ -168,6 +167,7 @@
       "players": [
         { "role": "TOP", "label": "탑", "name": "Casting", "koreanName": "신민제" },
         { "role": "JUNGLE", "label": "정글", "name": "GIDEON", "koreanName": "김민성" },
+        { "role": "MID", "label": "미드", "name": "Roamer", "koreanName": "조우진" },
         { "role": "MID", "label": "미드", "name": "SeTab", "koreanName": "송경진" },
         { "role": "BOT", "label": "바텀", "name": "Teddy", "koreanName": "박진성" },
         { "role": "SUPPORT", "label": "서포터", "name": "Namgung", "koreanName": "남궁성훈" },
@@ -199,8 +199,9 @@
         { "role": "SUPPORT", "label": "서포터", "name": "Free agent", "koreanName": "", "league": "LCK CL" }
       ],
       "staff": [
-        { "league": "LCK", "role": "감독", "name": "Free agent" },
-        { "league": "LCK", "role": "코치", "name": "Free agent" }
+        { "league": "LCK", "role": "감독", "name": "Helper" },
+        { "league": "LCK", "role": "코치", "name": "Saroo" },
+        { "league": "LCK", "role": "코치", "name": "Fury" }
       ]
     }
   ]

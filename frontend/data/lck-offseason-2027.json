@@ -1,7 +1,7 @@
 {
   "year": 2027,
   "source": "https://game.naver.com/esports/League_of_Legends/stoveleague/lck2026",
-  "snapshotDate": "2026-12-06",
+  "snapshotDate": "2026-12-10",
   "teams": [
     {
       "id": "t1",
@@ -95,6 +95,13 @@
     }
   ],
   "transfers": [
+    {
+      "status": "이적",
+      "player": "Luon",
+      "role": "SPT",
+      "originalTeam": "BNK 피어엑스 유스",
+      "contractTeam": "DN SOOPers Challengers"
+    },
     {
       "status": "이적",
       "player": "Cracker",
@@ -399,27 +406,6 @@
       "role": "AD",
       "originalTeam": "T1 e스포츠 아카데미",
       "contractTeam": "DN 수퍼스 챌린저스"
-    },
-    {
-      "status": "이적",
-      "player": "Junu",
-      "role": "TOP",
-      "originalTeam": "-",
-      "contractTeam": "DN SOOPers Challengers"
-    },
-    {
-      "status": "이적",
-      "player": "Soft",
-      "role": "JGL",
-      "originalTeam": "-",
-      "contractTeam": "DN SOOPers Challengers"
-    },
-    {
-      "status": "이적",
-      "player": "Revenge",
-      "role": "AD",
-      "originalTeam": "-",
-      "contractTeam": "DN SOOPers Challengers"
     },
     {
       "status": "재계약",
@@ -862,6 +848,62 @@
       "role": "MID",
       "originalTeam": "한진 브리온",
       "contractTeam": "-"
+    },
+    {
+      "status": "재계약",
+      "player": "DuDu",
+      "role": "TOP",
+      "originalTeam": "DN SOOPers",
+      "contractTeam": "DN SOOPers"
+    },
+    {
+      "status": "재계약",
+      "player": "Casting",
+      "role": "TOP",
+      "originalTeam": "HANJIN BRION",
+      "contractTeam": "HANJIN BRION"
+    },
+    {
+      "status": "재계약",
+      "player": "GIDEON",
+      "role": "JGL",
+      "originalTeam": "HANJIN BRION",
+      "contractTeam": "HANJIN BRION"
+    },
+    {
+      "status": "재계약",
+      "player": "Namgung",
+      "role": "SPT",
+      "originalTeam": "HANJIN BRION",
+      "contractTeam": "HANJIN BRION"
+    },
+    {
+      "status": "재계약",
+      "player": "Roamer",
+      "role": "MID",
+      "originalTeam": "HANJIN BRION",
+      "contractTeam": "HANJIN BRION"
+    },
+    {
+      "status": "재계약",
+      "player": "Teddy",
+      "role": "BOT",
+      "originalTeam": "HANJIN BRION",
+      "contractTeam": "HANJIN BRION"
+    },
+    {
+      "status": "재계약",
+      "player": "Bdd",
+      "role": "MID",
+      "originalTeam": "kt 롤스터",
+      "contractTeam": "kt 롤스터"
+    },
+    {
+      "status": "재계약",
+      "player": "PerfecT",
+      "role": "TOP",
+      "originalTeam": "kt 롤스터",
+      "contractTeam": "kt 롤스터"
     }
   ]
 }
